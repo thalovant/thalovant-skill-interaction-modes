@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.13 (2026-12-01)
+
+- **Requirement raised:** thalovant-skillkit >= 0.29.2 (0.1.12, the last published release, asked for >= 0.28.0). This release needs a runtime with thalovant-skillkit >= 0.29.2. Runtime images v1.26.4 and v1.29.0 ship a newer kit (0.40.0 and 0.41.1). A v1.23.0 runtime ships only 0.2.0: there the install fetches the kit from the package index when its environment holds one older than 0.29.2, which replaces the kit every skill on that runtime shares.
+- No other change: the code is 0.1.12's.
+
 ## 0.1.12 (2026-11-10)
 
 - `SPEECH_STYLE` (skillkit 0.34) is declared, so a reply a translator writes as two sentences, or with a colon or a dash, is paced from its own words. Every reply the skill ships today is one short sentence, so nothing sounds different yet. The import is guarded: a hub keeps the skillkit it loaded until its runtime restarts, and on a kit older than 0.34 the skill loads and speaks plainly. The kit floor is unchanged.
