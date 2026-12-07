@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Packaging moved from `setup.py` to `pyproject.toml`. The installed files, requirements and entry point are the same.
+
 ## 0.1.13 (2026-12-01)
 
 - **Requirement raised:** thalovant-skillkit >= 0.29.2 (0.1.12, the last published release, asked for >= 0.28.0). This release needs a runtime with thalovant-skillkit >= 0.29.2. Runtime images v1.26.4 and v1.29.0 ship a newer kit (0.40.0 and 0.41.1). A v1.23.0 runtime ships only 0.2.0: there the install fetches the kit from the package index when its environment holds one older than 0.29.2, which replaces the kit every skill on that runtime shares.
