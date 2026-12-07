@@ -2,7 +2,7 @@
 
 ## 2026-09-30: license and language metadata
 
-Added a root Apache-2.0 license, documented GitHub's detected languages (Python), and updated repository reference, audit, and navigation files. License basis: Existing [setup.py](setup.py) declaration.
+Added a root Apache-2.0 license, documented GitHub's detected languages (Python), and updated repository reference, audit, and navigation files. License basis: Existing `setup.py` declaration.
 
 Verification: `python -m pytest test -q --maxfail=1 --disable-warnings` — ModuleNotFoundError: No module named 'thalovant_skillkit'; collection blocked in the local environment.
 
@@ -57,3 +57,12 @@ Verification: full suite on skillkit 0.35.0: 370 passed; on skillkit 0.29.2: 368
 - AI Model: Claude Sonnet 5.5 (Claude Code).
 - Actions Taken: declared the skill's `SPEECH_STYLE` behind a guarded import, adapted the reply code and tests, and ran the suite on the current skillkit and on skillkit 0.29.2.
 - Oversight: automated test runs and CI; the maintainer reviews the pull request before release.
+
+## 2026-12-07: packaging in pyproject.toml
+
+`setup.py` is gone; its fields are in `[project]`, with the version still read from `version.py` and the dependencies still from `requirements.txt`. The wheel and sdist built before and after were compared: the same files (the sdist no longer holds `setup.py`), the same requirements and entry point. Metadata differences are listed in the pull request.
+
+### Transparency Report
+
+- AI Model: Claude Sonnet 5.5 (Claude Code).
+- Actions Taken: converted the packaging and compared the built distributions; no release, tag or deployment.

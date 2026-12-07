@@ -17,7 +17,7 @@ for versions and [the reference](REFERENCE.md) for settings and helper examples.
 ## Dependency constraint (2026-11-03)
 
 - Current package: `thalovant-skill-interaction-modes` 0.1.11; no version bump or release.
-- Runtime pin: `filelock==3.20.3; python_version < "3.11"` and `filelock>=4.2.1,<5; python_version >= "3.11"` in [requirements.txt](requirements.txt) and the install metadata produced by [setup.py](setup.py).
+- Runtime pin: `filelock==3.20.3; python_version < "3.11"` and `filelock>=4.2.1,<5; python_version >= "3.11"` in [requirements.txt](requirements.txt) and the install metadata produced from it by [pyproject.toml](pyproject.toml).
 - Reviewed combo-lock build on 3.11+: `[tool.uv] override-dependencies` in [pyproject.toml](pyproject.toml) and [.github/ci/runtime-security-requirements.txt](.github/ci/runtime-security-requirements.txt).
 - Entry point: `ovos.plugin.skill`, `thalovant-skill-interaction-modes.thalovant=thalovant_skill_interaction_modes:InteractionModesSkill`.
 - Verification and advisory boundary: [AUDIT.md](AUDIT.md), [dependency tests](test/test_dependency_security.py).

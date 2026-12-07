@@ -2,6 +2,39 @@
 requires = ["setuptools>=84.2.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "thalovant-skill-interaction-modes"
+dynamic = ["version", "dependencies"]
+description = "Temporary party mode for your own Thalovant speaker."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "thalovant"}]
+keywords = ["ovos", "skill", "plugin", "thalovant", "hivemind", "interaction", "modes"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0.0", "thalovant-skillkit[testing]>=0.25.0"]
+
+[project.urls]
+Homepage = "https://github.com/thalovant/thalovant-skill-interaction-modes"
+Documentation = "https://github.com/thalovant/thalovant-skill-interaction-modes/blob/main/REFERENCE.md"
+Issues = "https://github.com/thalovant/thalovant-skill-interaction-modes/issues"
+
+[project.entry-points."ovos.plugin.skill"]
+"thalovant-skill-interaction-modes.thalovant" = "thalovant_skill_interaction_modes:InteractionModesSkill"
+
+[tool.setuptools.dynamic]
+version = {attr = "thalovant_skill_interaction_modes.version.__version__"}
+# requirements.txt stays the one list of runtime dependencies.
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["thalovant_skill_interaction_modes", "thalovant_skill_interaction_modes.*"]
+
+[tool.setuptools.package-data]
+thalovant_skill_interaction_modes = ["*.json", "locale/**/*"]
+
 [tool.uv]
 # The published combo-lock 0.3.1 requires filelock~=3.0, and every 3.x release
 # is inside published advisory ranges. On Python 3.11+, uv installs from this
