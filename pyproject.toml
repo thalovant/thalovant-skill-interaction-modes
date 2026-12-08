@@ -49,3 +49,10 @@ override-dependencies = [
     "combo-lock @ https://github.com/goldyfruit/combo-lock/archive/3aa5c729171ab161e54623c59ca8b41e3451c5f5.tar.gz#sha256=e653deca0dead17177ad141026881899889e8b5c0be5884ebef098d266dc70a7 ; python_version >= '3.11'",
     "combo-lock>=0.3,<0.4 ; python_version < '3.11'",
 ]
+
+[tool.uv.pip]
+# thalovant-skillkit[testing] needs pre-release OVOS packages (ovos-bus-client
+# 2.11.15a1 and later). Every install here passes --prerelease=allow; the shared
+# skill-index release workflow runs a plain `uv pip install -e .[test]` from
+# this checkout, which reads this setting.
+prerelease = "allow"
