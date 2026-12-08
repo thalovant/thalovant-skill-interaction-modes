@@ -1,10 +1,9 @@
 # Changelog
 
-## 0.1.14 (2026-12-08)
+## Unreleased
 
 - Packaging moved from `setup.py` to `pyproject.toml`. The installed files, requirements and entry point are the same.
-- The skill index is published by the shared OIDC v2 workflow (thalovant/skill-index `release-skill.yml`), with the run's own GitHub identity instead of the `THALOVANT_RELEASE_TOKEN` secret, whose 401 "Invalid access token" kept 0.1.13 out of the index (PyPI and the GitHub release had it). PyPI and the GitHub release are published as before. `[tool.uv.pip] prerelease = "allow"` lets that workflow's plain `uv pip install -e .[test]` resolve the pre-release OVOS packages the test extra needs.
-- Carries 0.1.13 (thalovant-skillkit >= 0.29.2) to the index for the first time.
+- The release workflow is back to the inline one of 0.1.13. Tag v0.1.14 tried the shared skill-index workflow, which a public repository cannot call (thalovant/skill-index is private), so no run started and 0.1.14 was published nowhere. Publishing to the skill index still needs a valid `THALOVANT_RELEASE_TOKEN` (0.1.13 got 401 "Invalid access token"); PyPI and the GitHub release do not.
 
 ## 0.1.13 (2026-12-01)
 
