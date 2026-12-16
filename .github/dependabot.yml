@@ -9,14 +9,12 @@ updates:
       timezone: America/Toronto
     open-pull-requests-limit: 5
     # Move these requirements with the hub image. An independent bump can block installation.
-    # Only ignore version updates. Keep security fixes eligible for review.
+    # SemVer filters miss alpha-to-alpha releases of the same patch.
     ignore:
       - dependency-name: "filelock"
         update-types: [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
       - dependency-name: "ovos-utils"
-        update-types: [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
       - dependency-name: "ovos-workshop"
-        update-types: [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
       - dependency-name: "thalovant-skillkit"
         update-types: [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
     allow:
