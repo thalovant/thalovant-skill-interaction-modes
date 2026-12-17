@@ -35,8 +35,10 @@ pip install thalovant-skill-interaction-modes
 
 ## Develop
 
+Use **Python 3.11 or newer** in a fresh virtual environment.
+
 ```sh
-pip install -e ".[test]"
+python -m pip install --pre -e ".[test]" -r .github/ci/runtime-security-requirements.txt
 python -m pytest test
 ```
 

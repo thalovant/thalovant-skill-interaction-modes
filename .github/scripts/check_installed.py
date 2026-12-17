@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix="interaction-modes-wheel-") as directory
         "import ovoscope; import thalovant_skill_interaction_modes as skill; "
         "from importlib.metadata import distribution; "
         "d = distribution('thalovant-skill-interaction-modes'); "
-        "assert d.metadata['Requires-Python'] == '>=3.10'; "
+        "assert d.metadata['Requires-Python'] == '>=3.11'; "
         "assert any(e.load() is skill.InteractionModesSkill for e in d.entry_points "
         "if e.group == 'ovos.plugin.skill'); "
         "assert 'site-packages' in skill.__file__, skill.__file__",

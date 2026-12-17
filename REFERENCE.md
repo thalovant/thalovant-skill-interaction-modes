@@ -73,12 +73,12 @@ and pronunciation depend on your speech providers.
 
 ## Develop and verify
 
-Use Python 3.10 or newer and SkillKit 0.24.2 or newer:
+Use Python 3.11 or newer and SkillKit 0.29.2 or newer.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --pre -e ".[test]" build
+python -m pip install --pre -e ".[test]" build -r .github/ci/runtime-security-requirements.txt
 python -m pytest -q
 python -m build
 thalovant-skillkit check-artifacts . --wheel dist/*.whl --sdist dist/*.tar.gz
