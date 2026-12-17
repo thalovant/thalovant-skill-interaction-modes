@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Require Python 3.11 or newer and `filelock>=4.5.1,<5`. If you use Python 3.10, create a new virtual environment with Python 3.11 or later before upgrading.
 - Packaging moved from `setup.py` to `pyproject.toml`. The installed files, requirements and entry point are the same.
 - The release workflow is back to the inline one of 0.1.13. Tag v0.1.14 tried the shared skill-index workflow, which a public repository cannot call (thalovant/skill-index is private), so no run started and 0.1.14 was published nowhere. Publishing to the skill index still needs a valid `THALOVANT_RELEASE_TOKEN` (0.1.13 got 401 "Invalid access token"); PyPI and the GitHub release do not.
 

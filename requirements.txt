@@ -1,7 +1,4 @@
 ovos-workshop>=8.0.0
 ovos-utils>=0.8.5
 thalovant-skillkit>=0.29.2
-# Legacy Python 3.10 cannot install the patched 4.x series.
-filelock==3.20.3; python_version < "3.11"
-# Match the security floor used by the hub image.
-filelock>=4.5.1,<5; python_version >= "3.11"
+filelock>=4.5.1,<5

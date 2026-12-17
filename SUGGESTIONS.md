@@ -9,5 +9,5 @@
 ## 2026-10-25: Keep the dependency decision current
 
 - Problem: a future advisory or Python-support change can invalidate a currently reviewed pin.
-- Proposal: recheck the published ranges before changing the split filelock requirement (3.20.3 on 3.10, `>=4.2.1,<5` on 3.11+), and drop the 3.10 line and the reviewed combo-lock override once a published combo-lock accepts filelock 4.2.1+. Then rerun [installed-metadata and lock behavior tests](test/test_dependency_security.py), sdist/wheel checks and normal CI.
+- Proposal: keep the reviewed combo-lock build aligned with the hub image. When the image changes, rerun the [installed-metadata and lock behavior tests](test/test_dependency_security.py), archive checks and normal CI.
 - Estimated impact: a small recurring review; no runtime feature change or release is implied.
