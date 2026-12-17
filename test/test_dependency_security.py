@@ -17,8 +17,8 @@ except ModuleNotFoundError:  # Python 3.10: the same parser, shipped as tomli.
 
 PACKAGE = "thalovant-skill-interaction-modes"
 ROOT = Path(__file__).resolve().parents[1]
-# filelock up to 4.2.0 is inside published advisory ranges; 4.2.1 needs Python 3.11.
-PATCHED = SpecifierSet(">=4.2.1,<5")
+# filelock below 4.3.0 is inside published advisory ranges; 4.5.1 needs Python 3.11.
+PATCHED = SpecifierSet(">=4.5.1,<5")
 LEGACY_PIN = SpecifierSet("==3.20.3")
 COMBO_URL = (
     "https://github.com/goldyfruit/combo-lock/archive/"
@@ -36,7 +36,7 @@ def _filelock_requirements(entries: list[str]) -> list[Requirement]:
 
 
 def _assert_split_pin(locks: list[Requirement]) -> None:
-    """3.10 keeps the least-affected 3.x release; 3.11+ requires the fixed 4.x line."""
+    """3.10 keeps the legacy pin; 3.11+ requires the fixed 4.x line."""
     by_spec = {str(item.specifier): item for item in locks}
     assert set(by_spec) == {str(LEGACY_PIN), str(PATCHED)}
     legacy, patched = by_spec[str(LEGACY_PIN)], by_spec[str(PATCHED)]
@@ -77,7 +77,7 @@ def test_uv_and_pip_installs_use_the_reviewed_combo_lock() -> None:
     pinned = sorted(str(Requirement(line)) for line in ci if line.strip() and not line.startswith("#"))
     assert pinned == sorted([
         str(Requirement(f'combo-lock @ {COMBO_URL} ; python_version >= "3.11"')),
-        str(Requirement('filelock>=4.2.1,<5 ; python_version >= "3.11"')),
+        str(Requirement('filelock>=4.5.1,<5 ; python_version >= "3.11"')),
         str(Requirement("certifi>=2026.10.19")),
     ])
 
