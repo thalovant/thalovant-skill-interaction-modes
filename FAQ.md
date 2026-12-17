@@ -23,4 +23,13 @@ The skill is Python software, licensed under [Apache-2.0](LICENSE).
 
 ## Why is filelock pinned differently on Python 3.10?
 
-filelock up to 4.2.0 is inside published advisory ranges, and 4.2.1, the first fixed release, needs Python 3.11. So the skill requires `filelock>=4.2.1,<5` on 3.11+ and keeps 3.20.3, the least-affected release, on 3.10. The published combo-lock caps filelock below 4, so installs on 3.11+ use the reviewed combo-lock build the hub runtime ships: uv gets it from `[tool.uv]` in [pyproject.toml](pyproject.toml), and pip from [.github/ci/runtime-security-requirements.txt](.github/ci/runtime-security-requirements.txt). A plain PyPI install on 3.11+ without it fails to resolve. See [AUDIT.md](AUDIT.md) and [the regression tests](test/test_dependency_security.py).
+Use Python 3.11 or later for the patched locking stack. FileLock 4.5.1
+or later in the 4.x series works with combo-lock 0.3.2. Older combo-lock
+versions on PyPI restrict FileLock to 3.x.
+
+Python 3.10 retains FileLock 3.20.3 for compatibility only. It remains
+affected by [published advisories](https://github.com/advisories/GHSA-386w-3w6q-9c53).
+Upgrade the interpreter and reinstall to use the patched packages.
+
+CI also exercises the hub image’s reviewed combo-lock build. See
+[the installation tests](test/test_dependency_security.py).
