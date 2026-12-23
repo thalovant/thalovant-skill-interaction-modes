@@ -20,3 +20,7 @@ for versions and [the reference](REFERENCE.md) for settings and helper examples.
 - Reviewed combo-lock build on 3.11+: `[tool.uv] override-dependencies` in [pyproject.toml](pyproject.toml) and [.github/ci/runtime-security-requirements.txt](.github/ci/runtime-security-requirements.txt).
 - Entry point: `ovos.plugin.skill`, `thalovant-skill-interaction-modes.thalovant=thalovant_skill_interaction_modes:InteractionModesSkill`.
 - Verification and advisory boundary: [AUDIT.md](AUDIT.md), [dependency tests](test/test_dependency_security.py).
+
+## Scenes for a screen (0.1.15a1)
+
+- `meta.scene` of the speak message; see the changelog and [the tests](test/test_interaction_modes.py).

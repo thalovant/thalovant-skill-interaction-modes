@@ -12,3 +12,4 @@ Other speakers keep their own modes. Party mode expires after 30 minutes by defa
 ## Dependency maintenance
 
 The real install constraint and `FileLock.acquire` regression checks are documented in [the audit](../AUDIT.md), [maintenance report](../MAINTENANCE_REPORT.md) and [dependency tests](../test/test_dependency_security.py). See [quick facts](../QUICK_FACTS.md), [FAQ](../FAQ.md) and [suggestions](../SUGGESTIONS.md).
+- What a screen can draw of the replies (`meta.scene`): [FAQ](../FAQ.md) and [tests](../test/test_interaction_modes.py).

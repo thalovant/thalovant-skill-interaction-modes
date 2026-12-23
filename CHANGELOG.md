@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.15a1 (2026-12-23)
+
+- Turning party mode on sends `meta.scene` `{"kind": "party"}` (`PARTY_SCENE`) with its reply, so that a screen can show a short burst of colour. The words are unchanged, and a client that draws no scenes ignores the key. The contract is in the Thalovant terminal's `docs/scenes.md`.
+- Pre-release version: not published yet.
 
 - Require Python 3.11 or newer and `filelock>=4.5.1,<5`. If you use Python 3.10, create a new virtual environment with Python 3.11 or later before upgrading.
 - Packaging moved from `setup.py` to `pyproject.toml`. The installed files, requirements and entry point are the same.

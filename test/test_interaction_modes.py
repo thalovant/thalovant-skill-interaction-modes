@@ -228,3 +228,15 @@ def test_french_party_lines_are_spelled_to_be_read_aloud():
         for name in ("party.mode.enabled", "party.mode.disabled", "party.mode.status"):
             text = (locale / lang / "dialog" / f"{name}.dialog").read_text(encoding="utf-8")
             assert not unaccented.search(text), f"{lang}/{name}: {text!r}"
+
+
+def test_party_mode_starts_with_a_burst_of_colour_and_ends_without_one():
+    skill = HarnessSkill()
+    metas = []
+    skill.dialog = lambda name, *_args, **_kwargs: name
+    skill.speak_to = lambda _message, text, **kwargs: metas.append((text, kwargs.get("meta")))
+
+    skill.handle_party_mode_enable(message("living-room"))
+    skill.handle_party_mode_disable(message("living-room"))
+
+    assert metas == [("party.mode.enabled", {"scene": {"kind": "party"}}), ("party.mode.disabled", None)]

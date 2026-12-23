@@ -42,3 +42,8 @@ Local Python 3.12.12 verification: tests: 365 passed in 6.77s. All three [depend
 - Tests: [test_dependency_security.py](test/test_dependency_security.py) now compares the override list and the CI requirements file entry by entry: archive and hash, markers, the filelock range and the certifi floor. Altering the filelock marker, the certifi floor or the 3.10 override range each fails it.
 - Verification (local): Python 3.10, 366 passed and 1 skipped (filelock 3.20.3, combo-lock 0.3.1); Python 3.14, 367 passed (filelock 4.2.7, combo-lock 0.3.1+thalovant.1), both installed with the CI command.
 
+## 2026-12-23: scenes for a screen (0.1.15a1)
+
+- Turning party mode on sends `meta.scene` `{"kind": "party"}` (`PARTY_SCENE`) with its reply, so that a screen can show a short burst of colour.
+- Evidence: [test/test_interaction_modes.py](test/test_interaction_modes.py). Local run: 371 passed.
+- Limit: only the start of party mode is drawn; nothing says when it ends by itself.

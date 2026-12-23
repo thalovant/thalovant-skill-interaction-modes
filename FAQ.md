@@ -30,3 +30,7 @@ the project there. Existing releases retain their original requirements.
 
 The [installation tests](test/test_dependency_security.py) also verify the
 reviewed combo-lock build used by the hub image.
+
+## Why does the terminal light up when party mode starts?
+
+The reply carries `meta.scene` (`PARTY_SCENE` in [the skill](thalovant_skill_interaction_modes/__init__.py)). The Thalovant terminal draws it as four seconds of colour; speakers and other screens ignore it.
