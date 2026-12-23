@@ -66,3 +66,15 @@ Verification: full suite on skillkit 0.35.0: 370 passed; on skillkit 0.29.2: 368
 
 - AI Model: Claude Sonnet 5.5 (Claude Code).
 - Actions Taken: converted the packaging and compared the built distributions; no release, tag or deployment.
+
+## 2026-12-23: scenes for a screen (0.1.15a1)
+
+Turning party mode on sends `meta.scene` `{"kind": "party"}` (`PARTY_SCENE`) with its reply, so that a screen can show a short burst of colour. The words are unchanged, and a client that draws no scenes ignores the key. The contract is in the Thalovant terminal's `docs/scenes.md`.
+
+Verification: `pytest`, Python 3.13, skillkit 0.44.0: 371 passed.
+
+### Transparency Report
+
+- AI Model: Claude Opus 5.6 (Claude Code).
+- Actions Taken: wrote the scene code, its tests and these notes.
+- Oversight: automated tests and CI; the owner reviews the pull request and decides the release.

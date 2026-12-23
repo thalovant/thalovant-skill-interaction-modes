@@ -24,6 +24,8 @@ DEFAULT_MODE_TTL_SECONDS = 30 * 60
 FALLBACK_PRIORITY = 91
 PARTY_MODE = "party"
 SUPPORTED_MODES = {PARTY_MODE}
+#: A burst of colour, for a screen that draws scenes (thalo); any other ignores `meta["scene"]`.
+PARTY_SCENE = {"kind": "party"}
 
 
 # Shared by the public helper functions and the voice skill. A bounded store
@@ -184,7 +186,8 @@ class InteractionModesSkill(ThalovantFallbackSkill):
     def _answer_action(self, message, action: str, lang: str):
         if action == "enable":
             if set_interaction_mode(message, PARTY_MODE, ttl_seconds=self.mode_ttl_seconds):
-                self.speak_to(message, self.dialog("party.mode.enabled", lang), lang=lang)
+                self.speak_to(message, self.dialog("party.mode.enabled", lang), lang=lang,
+                              meta={"scene": dict(PARTY_SCENE)})
                 return
             self.speak_to(message, self.dialog("interaction.mode.unavailable", lang), lang=lang)
             return
