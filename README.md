@@ -7,7 +7,7 @@
 
 # Interaction Modes
 
-[![Test](https://github.com/thalovant/thalovant-skill-interaction-modes/actions/workflows/test.yml/badge.svg)](https://github.com/thalovant/thalovant-skill-interaction-modes/actions/workflows/test.yml)
+[![CI](https://github.com/thalovant/thalovant-skill-interaction-modes/actions/workflows/ci.yml/badge.svg)](https://github.com/thalovant/thalovant-skill-interaction-modes/actions/workflows/ci.yml)
 
 Switch your hub into party mode and back, per room or screen.
 
@@ -42,7 +42,7 @@ python -m pip install --pre -e ".[test]" -r .github/ci/runtime-security-requirem
 python -m pytest test
 ```
 
-Pull requests are tested on every change ([workflow](https://github.com/thalovant/thalovant-skill-interaction-modes/actions/workflows/test.yml)).
+Pull requests are tested on every change ([workflow](https://github.com/thalovant/thalovant-skill-interaction-modes/actions/workflows/ci.yml)).
 
 ## Licence
 

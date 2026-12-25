@@ -1,5 +1,13 @@
 # Maintenance report
 
+## 2026-12-25: checks run from the shared skill CI
+
+- **Why:** this repository's test, intent and package workflows were copies of what every skill runs, and every merge ran again on `main` the checks its pull request had just passed on the same files.
+- **What:** `.github/workflows/ci.yml` calls `skill-ci.yml` in `thalovant/.github` with the same Python versions, install and test commands. `test.yml`, `intents.yml`, `artifacts.yml`, `runtime.yml` and `.github/scripts/ci_scope.py` are removed. `release.yml` is unchanged.
+- **Verification:** the pull request's own run: lint, the intent and package checks, and the suite on each Python version.
+- **Not covered:** no release was cut. The release workflow installs and tests on its own, as before.
+- **Transparency Report:** AI model Claude Fable 5.2 (`claude-fable-5-2`) in Claude Code. No human line-by-line review.
+
 ## 2026-09-30: license and language metadata
 
 Added a root Apache-2.0 license, documented GitHub's detected languages (Python), and updated repository reference, audit, and navigation files. License basis: Existing `setup.py` declaration.
