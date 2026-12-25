@@ -256,7 +256,7 @@ jobs:
 
           def warn_not_in_marketplace(detail):
               print(f"::warning::{package} {version} was built but not published: {detail}")
-              print("Add the skill to the marketplace (catalog/catalog.yaml in thalovant-api, or "
+              print("Add the skill to the marketplace catalog (or "
                     f"POST {api}/v1/marketplace/skills), then publish the wheel by hand:")
               print(curl_for("<marketplace_skill_id>"))
 
