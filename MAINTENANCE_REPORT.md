@@ -1,5 +1,13 @@
 # Maintenance report
 
+## 2026-12-27: the release reaches the marketplace without a stored token
+
+- **Limits:** no release has gone through it yet; the next version tag is the first.
+- **Why:** the `marketplace` job needed `THALOVANT_RELEASE_TOKEN`, which can publish every platform skill and should not sit in a public repository's settings.
+- **What:** [release.yml](.github/workflows/release.yml) calls `publish-skill.yml` in `thalovant/.github`, which signs in with the run's own GitHub identity. The API takes a wheel only from the repository registered for the skill, on the tag of the wheel's version. A run started by hand has to start from the tag itself. The build, PyPI and GitHub release jobs do the same as before.
+- **Tests:** `test_a_release_stores_no_token_and_only_its_two_uploads_can_prove_who_they_are` in [test_contract.py](test/test_contract.py); the shared workflow has its own.
+- **Transparency Report:** AI model Claude Opus 5.6 in Claude Code wrote the workflow, the test and this entry, asked for by the owner. No human line-by-line review.
+
 ## 2026-12-25: checks run from the shared skill CI
 
 - **Why:** this repository's test, intent and package workflows were copies of what every skill runs, and every merge ran again on `main` the checks its pull request had just passed on the same files.
